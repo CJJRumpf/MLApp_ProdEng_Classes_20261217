@@ -4,11 +4,10 @@ from pydantic import BaseModel
 app = FastAPI()
 
 
-# Pydantic model used as the POST request body
-class User(BaseModel):
-    name: str
-    age: int
-    admin: bool = False
+
+
+
+
 
 
 # Basic GET endpoint
@@ -31,7 +30,26 @@ def read_greeting(name: str):
 
 
 
+
+
+# Pydantic model used as the POST request body
+class User(BaseModel):
+    name: str
+    age: int
+    admin: bool = False
+
 # POST endpoint: FastAPI validates the JSON body with the User model
 @app.post("/users")
-def create_user(user: User) -> User:
-    return user
+def create_user(user: User):
+    return {"message": f"How are you {user.name}? You are {user.age} years old."}
+
+
+
+
+class InputText(BaseModel):
+    text: str
+
+@app.post("/text")
+def create_text(input_text: InputText):
+    new_text = input_text.text.upper()
+    return {"message": new_text}
